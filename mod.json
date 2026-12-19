@@ -1,0 +1,13 @@
+{
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.208",
+        "android": "2.208",
+        "mac": "2.208",
+        "ios": "2.208"
+    },
+    "id": "xpro2027.real-rewards",
+    "name": "Real Rewards",
+    "version": "1.0.0",
+    "developer": "Xpro2027"
+}
