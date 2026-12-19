@@ -8,12 +8,14 @@
 
 using namespace geode::prelude;
 
-class RealRewardsPopup : public geode::Popup<> {
+class RealRewardsPopup : public geode::Popup {
 protected:
     TextInput* m_amountInput = nullptr;
     CCLabelBMFont* m_statusLabel = nullptr;
 
-    bool setup() override {
+    bool init(float width, float height) {
+        if (!Popup::init(width, height)) return false;
+
         this->setTitle("Real GD Rewards (Local)");
         auto winSize = m_mainLayer->getContentSize();
 
@@ -136,7 +138,7 @@ protected:
 public:
     static RealRewardsPopup* create() {
         auto ret = new RealRewardsPopup();
-        if (ret && ret->initAnchored(380.f, 240.f, "GJ_square01.png")) {
+        if (ret && ret->init(380.f, 240.f)) {
             ret->autorelease();
             return ret;
         }
