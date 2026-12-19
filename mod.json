@@ -1,0 +1,14 @@
+{
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+    "id": "xpro2027.real-rewards",
+    "name": "Real Rewards",
+    "version": "1.0.0",
+    "developer": "Xpro2027",
+    "description": "Adds local spendable Mana Orbs, Diamonds, Diamond Shards, and Shards of Power."
+}
