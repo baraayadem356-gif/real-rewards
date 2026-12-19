@@ -8,7 +8,7 @@
 
 using namespace geode::prelude;
 
-class RealRewardsPopup : public geode::Popup {
+class RealRewardsPopup : public geode::Popup<> {
 protected:
     TextInput* m_amountInput = nullptr;
     CCLabelBMFont* m_statusLabel = nullptr;
@@ -118,6 +118,7 @@ protected:
     void onAddDiamonds(CCObject*) {
         int amt = this->parseAmount();
         if (amt == 0) return;
+        // "13" = total Diamonds, "29" = spendable Diamond Shards
         this->grantStat("13", amt);
         this->grantStat("29", amt);
         this->refreshStatus();
