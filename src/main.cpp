@@ -2,10 +2,13 @@
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/ui/Popup.hpp>
 #include <Geode/ui/TextInput.hpp>
+#include <string>
+#include <utility>
+#include <vector>
 
 using namespace geode::prelude;
 
-class RealRewardsPopup : public geode::Popup<> {
+class RealRewardsPopup : public geode::Popup {
 protected:
     TextInput* m_amountInput = nullptr;
     CCLabelBMFont* m_statusLabel = nullptr;
@@ -115,7 +118,6 @@ protected:
     void onAddDiamonds(CCObject*) {
         int amt = this->parseAmount();
         if (amt == 0) return;
-        // "13" = total Diamonds, "29" = spendable Diamond Shards
         this->grantStat("13", amt);
         this->grantStat("29", amt);
         this->refreshStatus();
@@ -125,14 +127,15 @@ protected:
         int amt = this->parseAmount();
         if (amt == 0) return;
         int statId = sender->getTag();
-        this->grantStat(std::to_string(statId).c_str(), amt);
+        std::string key = std::to_string(statId);
+        this->grantStat(key.c_str(), amt);
         this->refreshStatus();
     }
 
 public:
     static RealRewardsPopup* create() {
         auto ret = new RealRewardsPopup();
-        if (ret && ret->initAnchored(380.f, 240.f)) {
+        if (ret && ret->initAnchored(380.f, 240.f, "GJ_square01.png")) {
             ret->autorelease();
             return ret;
         }
@@ -162,6 +165,8 @@ class $modify(RealRewardsMenuLayer, MenuLayer) {
     }
 
     void onOpenRewards(CCObject*) {
-        RealRewardsPopup::create()->show();
+        if (auto popup = RealRewardsPopup::create()) {
+            popup->show();
+        }
     }
 };
